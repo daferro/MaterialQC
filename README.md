@@ -34,11 +34,11 @@ El análisis aborda el significado de los coeficientes en una base no ortogonal,
 
 ### Documentos
 
-En la carpeta `documentos` están los textos que acompañan a las prácticas, en PDF:
+En la carpeta `documentos` están, en PDF, la lectura previa para el alumnado y los modelos de las pruebas, incluidos para el tribunal de la plaza:
 
 - [`practicas-lectura_previa.pdf`](documentos/practicas-lectura_previa.pdf): lectura que hay que hacer antes de cada sesión (unos 15–20 minutos), con las ecuaciones que se usan, las ideas nuevas de cada práctica, las unidades y constantes, y la estructura de la memoria.
-- [`practicas-modelo_minipruebas.pdf`](documentos/practicas-modelo_minipruebas.pdf): modelo de las pruebas tipo test, de seis preguntas, que se hacen al comienzo de cada práctica sobre la lectura previa.
-- [`practicas-modelo_control.pdf`](documentos/practicas-modelo_control.pdf): modelo del control individual de la última sesión, en papel y sin ordenador, con figuras y resultados de los cuadernos obtenidos con parámetros distintos de los de las prácticas.
+- [`practicas-modelo_minipruebas.pdf`](documentos/practicas-modelo_minipruebas.pdf): modelo de las pruebas previas, incluido para el tribunal de la plaza. Son pruebas tipo test de seis preguntas sobre la lectura previa, al comienzo de cada práctica.
+- [`practicas-modelo_control.pdf`](documentos/practicas-modelo_control.pdf): modelo del control de prácticas, incluido para el tribunal de la plaza. El control es individual, se hace en la última sesión, en papel y sin ordenador, y usa figuras y resultados de los cuadernos obtenidos con parámetros distintos de los de las prácticas.
 
 ## Estructura del repositorio
 
