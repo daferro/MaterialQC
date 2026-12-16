@@ -489,6 +489,25 @@ def panel_doble_pozo():
         "isotopo": qg.selector(["NH₃", "ND₃"], "NH₃", "Molécula")}, "doble_pozo")
 
 
+def calibrar_nh3():
+    """Ajusta la barrera V0 para que el modelo reproduzca el desdoblamiento del NH3."""
+    dH = desdoblamiento(V0_NH3, "NH₃")
+    print(f"Barrera efectiva ajustada para reproducir el NH₃: V₀ = {V0_NH3:.0f} cm⁻¹ "
+          f"({V0_NH3*CM1*NA/1000:.1f} kJ/mol), con x₀ = {X0_NH3:.3f} Å")
+    qg.tabla(["", "μ / u", "Δ calculado / cm⁻¹", "Δ experimental / cm⁻¹", "papel"],
+             [["NH₃", f"{mu_inversion('NH₃')/m_u:.3f}", f"{dH:.4f}", f"{REF_NH3}", "calibración"]])
+
+
+def predecir_nd3():
+    """Usa la barrera calibrada con NH3 para predecir el desdoblamiento del ND3 (sin dar el experimental)."""
+    dH, dD = desdoblamiento(V0_NH3, "NH₃"), desdoblamiento(V0_NH3, "ND₃")
+    print(f"Mismo potencial (V₀ = {V0_NH3:.0f} cm⁻¹, x₀ = {X0_NH3:.3f} Å); solo cambia la masa reducida:")
+    qg.tabla(["", "μ / u", "Δ calculado / cm⁻¹", "papel"],
+             [["NH₃", f"{mu_inversion('NH₃')/m_u:.3f}", f"{dH:.4f}", "calibración"],
+              ["ND₃", f"{mu_inversion('ND₃')/m_u:.3f}", f"{dD:.4f}", "predicción"]])
+    print(f"Cociente calculado Δ(NH₃)/Δ(ND₃) = {dH/dD:.1f}")
+
+
 def tabla_nh3_nd3():
     dH, dD = desdoblamiento(V0_NH3, "NH₃"), desdoblamiento(V0_NH3, "ND₃")
     print(f"Barrera efectiva ajustada para reproducir NH₃: V₀ = {V0_NH3:.0f} cm⁻¹ "
