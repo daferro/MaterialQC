@@ -180,8 +180,35 @@ def panel_femo():
              "femo")
 
 
-def calibrar_femo(molecula="butadieno"):
+def _elegir_molecula_femo():
+    """Muestra la lista de polienos y pide al estudiante que elija uno (número o nombre)."""
+    nombres = [d[0] for d in FEMO_DATOS]
+    print("Moléculas disponibles para calibrar el modelo:")
+    for i, (n, N, nexp) in enumerate(FEMO_DATOS, 1):
+        print(f"  {i}. {n:<13s} (N = {N:2d}, ν̃ exp = {nexp:.0f} cm⁻¹)")
+    if qg.ESTATICO:
+        print("Ejecución sin interacción: se usa el butadieno.")
+        return "butadieno"
+    while True:
+        try:
+            r = input("Escribe el número (o el nombre) de la molécula y pulsa Intro: ").strip().lower()
+        except Exception:                      # sin entrada interactiva disponible
+            print("No se puede pedir la molécula: se usa el butadieno.")
+            return "butadieno"
+        if r.isdigit() and 1 <= int(r) <= len(nombres):
+            return nombres[int(r)-1]
+        for n in nombres:
+            if r == n.lower():
+                return n
+        print(f"«{r}» no está en la lista. Escribe un número del 1 al {len(nombres)}.")
+
+
+def calibrar_femo(molecula=None):
+    """Calibra δ con la molécula indicada; si no se indica, la pregunta."""
     datos = {d[0]: d for d in FEMO_DATOS}
+    if molecula is None:
+        molecula = _elegir_molecula_femo()
+        print()
     if molecula not in datos:
         print("Elige una de:", ", ".join(datos)); return
     _, N, nexp = datos[molecula]
