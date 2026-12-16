@@ -185,12 +185,20 @@ def calibrar_femo(molecula="butadieno"):
     if molecula not in datos:
         print("Elige una de:", ", ".join(datos)); return
     _, N, nexp = datos[molecula]
-    delta = brentq(lambda dd: nu_femo(N, dd)-nexp, -0.6, 6.0)
+    # δ puede ser negativo, pero la caja debe tener longitud positiva: a = (N-1)·d_CC + 2δ > 0
+    delta_min = -(N-1)*D_CC/2 + 1e-3
+    delta = brentq(lambda dd: nu_femo(N, dd)-nexp, delta_min, 6.0)
     print(f"Calibración con {molecula}: δ = {delta:.3f} Å (caja a = {(N-1)*D_CC+2*delta:.2f} Å)")
+    if delta < 0:
+        print("⚠️ δ < 0: la caja es más corta que la cadena de carbonos. El parámetro ya no tiene "
+              "sentido físico: está compensando un defecto del modelo.")
     filas = []
     for n, Nk, e in FEMO_DATOS:
-        c = nu_femo(Nk, delta)
         papel = "calibración" if n == molecula else "predicción"
+        if (Nk-1)*D_CC + 2*delta <= 0:      # con δ muy negativo, la caja de una cadena corta no existe
+            filas.append([n, papel, "— (a ≤ 0)", f"{e:.0f}", "—"])
+            continue
+        c = nu_femo(Nk, delta)
         filas.append([n, papel, f"{c:.0f}", f"{e:.0f}", f"{100*(c-e)/e:+.1f}"])
     qg.tabla(["Molécula", "Papel", "ν̃ FEMO / cm⁻¹", "ν̃ exp / cm⁻¹", "error / %"], filas)
     return delta
