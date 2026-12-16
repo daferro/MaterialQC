@@ -180,27 +180,34 @@ def panel_femo():
              "femo")
 
 
-def _elegir_molecula_femo():
-    """Muestra la lista de polienos y pide al estudiante que elija uno (número o nombre)."""
-    nombres = [d[0] for d in FEMO_DATOS]
-    print("Moléculas disponibles para calibrar el modelo:")
-    for i, (n, N, nexp) in enumerate(FEMO_DATOS, 1):
-        print(f"  {i}. {n:<13s} (N = {N:2d}, ν̃ exp = {nexp:.0f} cm⁻¹)")
+def _elegir(opciones, defecto, que):
+    """Muestra una lista numerada (opciones: [(nombre, descripción)]) y pide elegir una.
+    Acepta el número o el nombre. Sin entrada interactiva, devuelve el valor por defecto."""
+    nombres = [n for n, _ in opciones]
+    print(f"{que}:")
+    for i, (n, desc) in enumerate(opciones, 1):
+        print(f"  {i}. {n:<13s} {desc}")
     if qg.ESTATICO:
-        print("Ejecución sin interacción: se usa el butadieno.")
-        return "butadieno"
+        print(f"Ejecución sin interacción: se usa {defecto}.")
+        return defecto
     while True:
         try:
-            r = input("Escribe el número (o el nombre) de la molécula y pulsa Intro: ").strip().lower()
+            r = input("Escribe el número (o el nombre) y pulsa Intro: ").strip()
         except Exception:                      # sin entrada interactiva disponible
-            print("No se puede pedir la molécula: se usa el butadieno.")
-            return "butadieno"
+            print(f"No se puede preguntar: se usa {defecto}.")
+            return defecto
         if r.isdigit() and 1 <= int(r) <= len(nombres):
             return nombres[int(r)-1]
+        alias = {k.lower(): v for k, v in ALIAS.items()}
         for n in nombres:
-            if r == n.lower():
+            if r.lower() == n.lower() or alias.get(r.lower()) == n:
                 return n
         print(f"«{r}» no está en la lista. Escribe un número del 1 al {len(nombres)}.")
+
+
+def _elegir_molecula_femo():
+    return _elegir([(n, f"(N = {N:2d}, ν̃ exp = {e:.0f} cm⁻¹)") for n, N, e in FEMO_DATOS],
+                   "butadieno", "Moléculas disponibles para calibrar el modelo")
 
 
 def calibrar_femo(molecula=None):
@@ -324,7 +331,13 @@ def panel_oscilador():
              "oscilador")
 
 
-def tabla_oscilador(isotopo="H³⁵Cl", vmax=6):
+def tabla_oscilador(isotopo=None, vmax=6):
+    """Niveles y probabilidad en la región prohibida; si no se indica el isotopólogo, lo pregunta."""
+    if isotopo is None:
+        isotopo = _elegir([("H³⁵Cl", "(H con ³⁵Cl)"), ("D³⁵Cl", "(deuterio con ³⁵Cl)"), ("H³⁷Cl", "(H con ³⁷Cl)")],
+                          "H³⁵Cl", "Isotopólogos disponibles")
+        print(f"\nIsotopólogo: {isotopo}")
+    isotopo = _nombre(isotopo)
     x, V, E, psi, mu = _oscilador(isotopo)
     nu = nu_oscilador(mu=mu)
     eV_cm = EV/CM1
