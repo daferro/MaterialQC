@@ -14,7 +14,7 @@ Estos materiales han sido preparados para la plaza *C02196* (concurso de acceso 
 
 El efecto túnel se introduce con una barrera rectangular finita (dependencia con la masa, la anchura y la altura, y aplicación al microscopio de efecto túnel) y con un doble pozo para la inversión del amoniaco (NH₃ frente a ND₃). Como ampliación se incluye la evolución temporal de una superposición de estados.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica1-20261215.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica1-20261216.ipynb)
 
 ### Práctica 2 — Átomos: el átomo de helio y el espectro del hidrógeno
 
@@ -22,7 +22,7 @@ El efecto túnel se introduce con una barrera rectangular finita (dependencia co
 
 En el bloque de espectroscopia hay que identificar las líneas de la serie de Balmer en el espectro de emisión de una lámpara de hidrógeno, asignar los números cuánticos y obtener la constante de Rydberg y las energías de ionización mediante un ajuste lineal. Una asignación errónea o un pico ajeno al hidrógeno se detectan en el propio ajuste. El espectro incluido es **simulado**, y se puede sustituir por uno propio.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica2-20261215.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica2-20261216.ipynb)
 
 ### Práctica 3 — La molécula H₂⁺ y el método variacional lineal
 
@@ -30,7 +30,7 @@ En el bloque de espectroscopia hay que identificar las líneas de la serie de Ba
 
 El análisis aborda el significado de los coeficientes en una base no ortogonal, la dependencia lineal y el efecto de la polarización sobre la densidad electrónica. Los ejercicios se basan en Ferro-Costas *et al.*, *EDULEARN16 Proceedings*, 8943–8951 (2016).
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica3-20261215.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica3-20261216.ipynb)
 
 ### Documentos
 
@@ -46,9 +46,9 @@ En la carpeta `documentos` están, en PDF, la lectura previa para el alumnado y 
 ├── README.md
 ├── LICENSE
 ├── cuadernos/
-│   ├── QC_Practica1-20261215.ipynb
-│   ├── QC_Practica2-20261215.ipynb
-│   ├── QC_Practica3-20261215.ipynb
+│   ├── QC_Practica1-20261216.ipynb
+│   ├── QC_Practica2-20261216.ipynb
+│   ├── QC_Practica3-20261216.ipynb
 │   └── subrutinas/
 │       ├── qc_constants.py    constantes físicas (CODATA 2022)
 │       ├── qc_general.py      estilo de las figuras, tablas, autocomprobaciones y paneles interactivos
