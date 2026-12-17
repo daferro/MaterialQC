@@ -35,7 +35,7 @@ def perturbacion(Z=2):
 
 def autocomprobacion_perturbacion():
     E0, E1 = perturbacion(2)
-    qg.autocomprobacion("Autocomprobación 1 · He por perturbaciones", [
+    qg.autocomprobacion("Autocomprobación 2 · He por perturbaciones", [
         dict(clave="E0_He", texto="Energía de orden cero, $E^{(0)}$", valor=E0*HARTREE_EV, unidades="eV",
              rtol=0.005, pista="Dos electrones hidrogenoides con Z = 2: E = 2·(−Z²/2) hartree, y 1 hartree = 27.211 eV."),
         dict(clave="E01_He", texto="Energía hasta primer orden, $E^{(0)}+E^{(1)}$", valor=(E0+E1)*HARTREE_EV,
@@ -64,7 +64,7 @@ def energia_variacional(Z=2):
 
 
 def autocomprobacion_variacional():
-    qg.autocomprobacion("Autocomprobación 2 · He por el método variacional", [
+    qg.autocomprobacion("Autocomprobación 3 · He por el método variacional", [
         dict(clave="zeta_He", texto="Exponente óptimo $\\zeta$", valor=zeta_optimo(2), unidades="", atol=0.002,
              pista="Deriva E(ζ) = ζ² − 2Zζ + 5ζ/8 respecto a ζ e iguala a cero."),
         dict(clave="Evar_He", texto="Energía mínima $W$", valor=energia_variacional(2), unidades="hartree",
@@ -149,7 +149,7 @@ def tabla_helio():
 
 def autocomprobacion_ionizacion():
     I_var = (-2.0 - energia_variacional(2))*HARTREE_EV
-    qg.autocomprobacion("Autocomprobación 3 · Primera energía de ionización del He", [
+    qg.autocomprobacion("Autocomprobación 4 · Primera energía de ionización del He", [
         dict(clave="I1_var", texto="$I_1$ con la energía variacional óptima", valor=I_var, unidades="eV",
              rtol=0.005, pista="He → He⁺ + e⁻; E(He⁺) es la de un hidrogenoide con Z = 2."),
         dict(clave="I1_err", texto="Error relativo de ese $I_1$ frente al experimental (24.59 eV)",
@@ -255,7 +255,7 @@ def panel_espectro(lam, I):
 
 def autocomprobacion_balmer():
     lam32 = 1e9/(R_H*(1/4-1/9))
-    qg.autocomprobacion("Autocomprobación 4 · Serie de Balmer (modelo de Rydberg, en vacío)", [
+    qg.autocomprobacion("Autocomprobación 1 · Serie de Balmer (modelo de Rydberg, en vacío)", [
         dict(clave="lam32", texto="λ de la transición n = 3 → 2 con $R_{\\rm H}$ = 109 677.6 cm⁻¹",
              valor=lam32, unidades="nm", rtol=0.0008, pista="1/λ = R_H (1/2² − 1/3²); R_H en nm⁻¹ = 1.096776·10⁻²."),
         dict(clave="lim_balmer", texto="Límite de la serie de Balmer ($n\\to\\infty$)", valor=4e9/R_H,
@@ -319,3 +319,62 @@ def analizar_asignacion(centros, picos, n_superior, medio="aire"):
         print("MEDIO debe ser 'aire' o 'vacío'."); return
     lam = np.array([centros[k-1] for k in picos])
     return ajuste_balmer(lam, n_superior, medio=medio)
+
+
+def _preguntar(texto):
+    """input() que devuelve None si no hay entrada interactiva."""
+    try:
+        return input(texto).strip()
+    except Exception:
+        return None
+
+
+def asignar_y_ajustar(centros, picos=None, n_superior=None, medio=None):
+    """Pide la asignación pico a pico (número del pico y n de su nivel superior)
+    y hace el ajuste de Rydberg. Pulsar Intro sin escribir nada termina la asignación.
+    Si se dan picos y n_superior, no pregunta (útil para ejecuciones sin interacción)."""
+    nc = len(centros)
+    if picos is None or n_superior is None:
+        if qg.ESTATICO:
+            print("Ejecución sin interacción: vuelve a ejecutar esta celda en Colab para asignar los picos.")
+            return
+        print("Asigna los picos a la serie de Balmer, uno a uno:")
+        print("  · escribe el número de un pico (columna «Pico» de la tabla) y pulsa Intro;")
+        print("  · después, escribe el n de su nivel superior y pulsa Intro.")
+        print("Cuando hayas terminado, pulsa Intro sin escribir nada.\n")
+        picos, n_superior = [], []
+        while True:
+            r = _preguntar("Pico (Intro para terminar): ")
+            if r is None:
+                print("No se puede preguntar en este entorno."); return
+            if r == "":
+                if len(picos) >= 3:
+                    break
+                print(f"   Necesitas al menos tres picos para el ajuste (llevas {len(picos)}).")
+                continue
+            if not r.isdigit() or not 1 <= int(r) <= nc:
+                print(f"   Escribe un número de pico del 1 al {nc}."); continue
+            k = int(r)
+            if k in picos:
+                print(f"   El pico {k} ya está asignado (n = {n_superior[picos.index(k)]})."); continue
+            while True:
+                rn = _preguntar(f"   n del nivel superior del pico {k} ({centros[k-1]:.2f} nm): ")
+                if rn is None:
+                    print("No se puede preguntar en este entorno."); return
+                if rn.isdigit() and int(rn) > 2 and int(rn) not in n_superior:
+                    break
+                if rn.isdigit() and int(rn) in n_superior:
+                    print(f"   n = {rn} ya está asignado al pico {picos[n_superior.index(int(rn))]}.")
+                else:
+                    print("   En la serie de Balmer el nivel superior es un entero mayor que 2.")
+            picos.append(k); n_superior.append(int(rn))
+        orden = np.argsort(picos)
+        print("\nTu asignación:")
+        qg.tabla(["Pico", "λ / nm", "n superior"],
+                 [[picos[i], f"{centros[picos[i]-1]:.2f}", n_superior[i]] for i in orden])
+    if medio is None:
+        r = "" if qg.ESTATICO else _preguntar("¿En qué medio están medidas las longitudes de onda? "
+                                               "Intro = aire; escribe v para vacío: ")
+        medio = "vacío" if (r or "").lower().startswith("v") else "aire"
+        print()
+    return analizar_asignacion(centros, picos, n_superior, medio)
