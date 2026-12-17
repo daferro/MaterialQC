@@ -14,7 +14,7 @@ Estos materiales han sido preparados para la plaza *C02196* (concurso de acceso 
 
 El efecto túnel se introduce con una barrera rectangular finita (dependencia con la masa, la anchura y la altura, y aplicación al microscopio de efecto túnel) y con un doble pozo para la inversión del amoniaco (NH₃ frente a ND₃). Como ampliación se incluye la evolución temporal de una superposición de estados.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica1-20261217.ipynb.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica1-20261217.ipynb)
 
 ### Práctica 2 — Átomos: el espectro del hidrógeno y la energía del helio
 
@@ -22,7 +22,7 @@ El efecto túnel se introduce con una barrera rectangular finita (dependencia co
 
 Después se trata el átomo de helio, que ya no tiene solución exacta, por perturbaciones de primer orden y por el método variacional, con el exponente orbital como parámetro: carga nuclear efectiva, apantallamiento, distribución radial y teorema del virial. Las aproximaciones se comparan con el límite Hartree–Fock y con la energía exacta para separar el error debido a la forma del orbital de la energía de correlación. Se calcula la energía de ionización y se estudia la serie isoelectrónica, incluido el ion hidruro.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica2-20261217.ipynb.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica2-20261217.ipynb)
 
 ### Práctica 3 — La molécula H₂⁺ y el método variacional lineal
 
@@ -30,7 +30,7 @@ Después se trata el átomo de helio, que ya no tiene solución exacta, por pert
 
 El análisis aborda el significado de los coeficientes en una base no ortogonal, la dependencia lineal y el efecto de la polarización sobre la densidad electrónica. Los ejercicios se basan en Ferro-Costas *et al.*, *EDULEARN16 Proceedings*, 8943–8951 (2016).
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica3-20261217.ipynb.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica3-20261217.ipynb)
 
 ### Documentos
 
