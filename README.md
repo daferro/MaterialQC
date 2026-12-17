@@ -14,15 +14,15 @@ Estos materiales han sido preparados para la plaza *C02196* (concurso de acceso 
 
 El efecto túnel se introduce con una barrera rectangular finita (dependencia con la masa, la anchura y la altura, y aplicación al microscopio de efecto túnel) y con un doble pozo para la inversión del amoniaco (NH₃ frente a ND₃). Como ampliación se incluye la evolución temporal de una superposición de estados.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica1-20261216.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica1-20261217.ipynb.ipynb)
 
-### Práctica 2 — Átomos: el átomo de helio y el espectro del hidrógeno
+### Práctica 2 — Átomos: el espectro del hidrógeno y la energía del helio
 
-*Temas 1, 6, 7 y 8.* Tratamiento del átomo de helio por perturbaciones de primer orden y por el método variacional, con el exponente orbital como parámetro: carga nuclear efectiva, apantallamiento, distribución radial y teorema del virial. Las aproximaciones se comparan con el límite Hartree–Fock y con la energía exacta para separar el error debido a la forma del orbital de la energía de correlación. Se calcula la energía de ionización y se estudia la serie isoelectrónica, incluido el ion hidruro.
+*Temas 1, 6, 7 y 8.* La práctica empieza por el único átomo que se resuelve exactamente. Hay que identificar las líneas de la serie de Balmer en el espectro de emisión de una lámpara de hidrógeno, asignar los números cuánticos y obtener la constante de Rydberg y las energías de ionización mediante un ajuste lineal. Una asignación errónea o un pico ajeno al hidrógeno se detectan en el propio ajuste. El espectro incluido es **simulado**, y se puede sustituir por uno propio.
 
-En el bloque de espectroscopia hay que identificar las líneas de la serie de Balmer en el espectro de emisión de una lámpara de hidrógeno, asignar los números cuánticos y obtener la constante de Rydberg y las energías de ionización mediante un ajuste lineal. Una asignación errónea o un pico ajeno al hidrógeno se detectan en el propio ajuste. El espectro incluido es **simulado**, y se puede sustituir por uno propio.
+Después se trata el átomo de helio, que ya no tiene solución exacta, por perturbaciones de primer orden y por el método variacional, con el exponente orbital como parámetro: carga nuclear efectiva, apantallamiento, distribución radial y teorema del virial. Las aproximaciones se comparan con el límite Hartree–Fock y con la energía exacta para separar el error debido a la forma del orbital de la energía de correlación. Se calcula la energía de ionización y se estudia la serie isoelectrónica, incluido el ion hidruro.
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica2-20261216.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica2-20261217.ipynb.ipynb)
 
 ### Práctica 3 — La molécula H₂⁺ y el método variacional lineal
 
@@ -30,7 +30,7 @@ En el bloque de espectroscopia hay que identificar las líneas de la serie de Ba
 
 El análisis aborda el significado de los coeficientes en una base no ortogonal, la dependencia lineal y el efecto de la polarización sobre la densidad electrónica. Los ejercicios se basan en Ferro-Costas *et al.*, *EDULEARN16 Proceedings*, 8943–8951 (2016).
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica3-20261216.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/daferro/MaterialQC/blob/main/cuadernos/QC_Practica3-20261217.ipynb.ipynb)
 
 ### Documentos
 
@@ -47,7 +47,7 @@ En la carpeta `documentos` están, en PDF, la lectura previa para el alumnado y 
 ├── LICENSE
 ├── cuadernos/
 │   ├── QC_Practica1-20261216.ipynb
-│   ├── QC_Practica2-20261216.ipynb
+│   ├── QC_Practica2-20261217.ipynb
 │   ├── QC_Practica3-20261216.ipynb
 │   └── subrutinas/
 │       ├── qc_constants.py    constantes físicas (CODATA 2022)
