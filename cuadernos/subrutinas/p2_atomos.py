@@ -373,7 +373,7 @@ def asignar_y_ajustar(centros, picos=None, n_superior=None, medio=None):
         qg.tabla(["Pico", "λ / nm", "n superior"],
                  [[picos[i], f"{centros[picos[i]-1]:.2f}", n_superior[i]] for i in orden])
     if medio is None:
-        r = "" if qg.ESTATICO else _preguntar("¿En qué medio están medidas las longitudes de onda? "
+        r = "" if qg.ESTATICO else _preguntar("¿En qué medio están medidas las longitudes de onda?\n"
                                                "Intro = aire; escribe v para vacío: ")
         medio = "vacío" if (r or "").lower().startswith("v") else "aire"
         print()
