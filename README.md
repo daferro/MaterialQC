@@ -1,6 +1,6 @@
 # Material de Química Cuántica
 
-Material para las prácticas de ordenador de la asignatura de Química Cuántica (2.º curso del Grado en Química): tres cuadernos de Jupyter, los módulos de Python que usan y los documentos que acompañan a las prácticas (lecturas previas y modelos de pruebas). Los cuadernos combinan modelos físicos, cálculo numérico, representaciones gráficas y cuestiones de interpretación para relacionar los fundamentos de la mecánica cuántica con el comportamiento de átomos y moléculas.
+Material para las prácticas de ordenador de la asignatura de Química Cuántica (2.º curso del Grado en Química): tres cuadernos de Jupyter, los módulos de Python que usan y los documentos que acompañan a la materia (diagnóstico inicial, lecturas previas y modelos de pruebas). Los cuadernos combinan modelos físicos, cálculo numérico, representaciones gráficas y cuestiones de interpretación para relacionar los fundamentos de la mecánica cuántica con el comportamiento de átomos y moléculas.
 
 Hay tres prácticas de 2 h, que siguen la secuencia del temario (sistemas sencillos, átomos y moléculas), y una cuarta sesión de repaso y control. No se necesita saber programar: Python es una herramienta, no un objetivo de aprendizaje. Conviene haber visto en clase los temas de cada práctica.
 
@@ -34,8 +34,9 @@ El análisis aborda el significado de los coeficientes en una base no ortogonal,
 
 ### Documentos
 
-En la carpeta `documentos` están, en PDF, la lectura previa para el alumnado y los modelos de las pruebas, incluidos para el tribunal de la plaza:
+En la carpeta `documentos` están, en PDF, el diagnóstico inicial y la lectura previa para el alumnado, y los modelos de las pruebas, incluidos para el tribunal de la plaza:
 
+- [`diagnostico_inicial.pdf`](documentos/diagnostico_inicial.pdf): prueba breve y sin nota que se hace en la primera clase del curso (unos 10 minutos). Seis preguntas de opción múltiple sobre las herramientas matemáticas que necesita la materia (gráficas, derivadas, integrales, números complejos, vectores propios y unidades), para saber qué conviene repasar antes de usarlas.
 - [`practicas-lectura_previa.pdf`](documentos/practicas-lectura_previa.pdf): lectura que hay que hacer antes de cada sesión (unos 15–20 minutos), con las ecuaciones que se usan, las ideas nuevas de cada práctica, las unidades y constantes, y la estructura de la memoria.
 - [`practicas-modelo_minipruebas.pdf`](documentos/practicas-modelo_minipruebas.pdf): modelo de las pruebas previas, incluido para el tribunal de la plaza. Son pruebas tipo test de seis preguntas sobre la lectura previa, al comienzo de cada práctica.
 - [`practicas-modelo_control.pdf`](documentos/practicas-modelo_control.pdf): modelo del control de prácticas, incluido para el tribunal de la plaza. El control es individual, se hace en la última sesión, en papel y sin ordenador, y usa figuras y resultados de los cuadernos obtenidos con parámetros distintos de los de las prácticas.
@@ -56,6 +57,7 @@ En la carpeta `documentos` están, en PDF, la lectura previa para el alumnado y 
 │       ├── p2_atomos.py       funciones de la práctica 2
 │       └── p3_h2plus.py       funciones de la práctica 3
 └── documentos/
+    ├── diagnostico_inicial.pdf
     ├── practicas-lectura_previa.pdf
     ├── practicas-modelo_minipruebas.pdf
     └── practicas-modelo_control.pdf
