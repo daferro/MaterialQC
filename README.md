@@ -47,9 +47,9 @@ En la carpeta `documentos` están, en PDF, el diagnóstico inicial y la lectura 
 ├── README.md
 ├── LICENSE
 ├── cuadernos/
-│   ├── QC_Practica1-20261216.ipynb
-│   ├── QC_Practica2-20261217.ipynb
-│   ├── QC_Practica3-20261216.ipynb
+│   ├── QC_Practica1.ipynb
+│   ├── QC_Practica2.ipynb
+│   ├── QC_Practica3.ipynb
 │   └── subrutinas/
 │       ├── qc_constants.py    constantes físicas (CODATA 2022)
 │       ├── qc_general.py      estilo de las figuras, tablas, autocomprobaciones y paneles interactivos
